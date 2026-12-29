@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fetch, edit, and convert re3data v4 XML to DataCatalog JSON-LD</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --border: #cfd8e3;
+      --primary: #0056b3;
+      --primary-dark: #004494;
+      --secondary: #2e7d32;
+      --secondary-dark: #1b5e20;
+      --text: #1f2933;
+      --muted: #52606d;
+      --code-bg: #f0f4f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 980px;
+      padding: 2rem 1rem 3rem;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    fieldset {
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 1.25rem;
+    }
+
+    legend {
+      font-weight: 700;
+      padding: 0 0.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 1.05rem;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin: 0 0 1rem;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 1.4rem 0 0.5rem;
+      font-size: 0.96rem;
+      color: var(--primary);
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid #dfe6ee;
+    }
+
+    p {
+      margin: 0.5rem 0 1rem;
+    }
+
+    code {
+      background: var(--code-bg);
+      padding: 0.12rem 0.38rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+
+    label {
+      display: block;
+      margin-top: 0.8rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    input[type="text"], input[type="url"], input[type="date"], textarea {
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #b8c2ce;
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.7rem 1.3rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--primary-dark); }
+    button.secondary {
+      background: var(--secondary);
+      margin-left: 0.5rem;
+    }
+    button.secondary:hover { background: var(--secondary-dark); }
+
+    .fetch-bar {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+      margin-top: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .fetch-bar input {
+      margin-top: 0;
+      flex: 1;
+    }
+
+    .fetch-bar button {
+      margin-top: 0;
+      white-space: nowrap;
+    }
+
+    .fetch-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 0.65rem;
+      color: var(--muted);
+    }
+
+    .fetch-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .file-upload-box {
+      background: #f8fafc;
+      border: 1px dashed #b8c2ce;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-msg.visible { display: block; }
+    .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    .row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .row > div {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    #copyFeedback {
+      display: inline-block;
+      margin-left: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 700;
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 700px) {
+      .row, .fetch-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Tool for converting re3data v4 metadata to JSON-LD</h1>
+  <p>
+    <strong>STEP 1)</strong> Fetch directly from an extensionless re3data API endpoint (e.g. <code>https://www.re3data.org/api/v40/repository/100000001</code>), enter a repository ID (<code>r3d100000001</code> or <code>100000001</code>), or choose a local XML file.
+    <strong>STEP 2)</strong> Review and edit the harvested fields.
+    <strong>STEP 3)</strong> Copy and verify the generated Schema.org <code>DataCatalog</code> JSON-LD.
+  </p>
+
+  <fieldset>
+    <legend>1. Fetch, upload, or paste re3data v4 XML</legend>
+
+    <label for="xmlSourceInput">
+      API Endpoint URL, re3data ID, or Local Path
+      <span class="hint">(works with extensionless URLs like <code>https://www.re3data.org/api/v40/repository/100000001</code>)</span>
+    </label>
+    <div class="fetch-bar">
+      <input type="text" id="xmlSourceInput" value="https://www.re3data.org/api/v40/repository/100000001" placeholder="https://www.re3data.org/api/v40/repository/100000001" />
+      <button type="button" onclick="fetchXmlFromSource()">Fetch &amp; Parse XML</button>
+    </div>
+
+    <div class="fetch-options">
+      <label>
+        <input type="checkbox" id="useCorsProxy" checked />
+        Auto-fallback to public CORS proxy if <code>re3data.org</code> blocks direct browser <code>fetch()</code>
+      </label>
+    </div>
+
+    <div class="file-upload-box">
+      <strong>Or load a saved XML file from your computer (works offline / <code>file://</code>):</strong>
+      <input type="file" id="xmlFilePicker" accept=".xml,text/xml,application/xml" />
+    </div>
+
+    <div id="fetchStatus" class="status-msg"></div>
+
+    <label for="xmlInput">Raw re3data v4 XML (populated automatically on fetch/upload, or paste here):</label>
+    <textarea id="xmlInput" rows="12" placeholder="Paste raw XML here or click Fetch &amp; Parse XML above..."></textarea>
+    <button type="button" onclick="parseXmlToForm()">Parse XML into editor</button>
+  </fieldset>
+
+  <fieldset id="editorForm">
+    <legend>2. Edit harvested metadata &amp; supplement</legend>
+
+    <h3>Core identity &amp; dates</h3>
+    <div class="row">
+      <div>
+        <label for="catId">Catalog URI (@id)</label>
+        <input type="url" id="catId" />
+      </div>
+      <div>
+        <label for="r3dIdentifier">re3data identifier (identifier)</label>
+        <input type="text" id="r3dIdentifier" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="catName">Catalog name (name)</label>
+        <input type="text" id="catName" />
+      </div>
+      <div>
+        <label for="catAltName">Additional name (alternateName, comma-separated)</label>
+        <input type="text" id="catAltName" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="catUrl">Repository URL (url)</label>
+        <input type="url" id="catUrl" />
+      </div>
+      <div>
+        <label for="catExtraIds">Additional repository identifiers (comma-separated)</label>
+        <input type="text" id="catExtraIds" placeholder="e.g., DOI:10.17616/R31NJCHT" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="catDatePublished">Entry date (datePublished)</label>
+        <input type="date" id="catDatePublished" />
+      </div>
+      <div>
+        <label for="catDateModified">Last update (dateModified)</label>
+        <input type="date" id="catDateModified" />
+      </div>
+      <div>
+        <label for="catLang">Languages (inLanguage, comma-separated)</label>
+        <input type="text" id="catLang" placeholder="e.g., en, no, de" />
+      </div>
+    </div>
+
+    <label for="catDesc">Description (description)</label>
+    <textarea id="catDesc" rows="3"></textarea>
+
+    <h3>Subjects, keywords &amp; formats</h3>
+    <label for="catSubjects">Subjects (about - one per line: Scheme | Subject)</label>
+    <textarea id="catSubjects" rows="4"></textarea>
+
+    <label for="catKeywords">Keywords (keywords - comma-separated)</label>
+    <input type="text" id="catKeywords" />
+
+    <div class="row">
+      <div>
+        <label for="catContentTypes">Content types / COAR (encodingFormat - comma-separated)</label>
+        <input type="text" id="catContentTypes" />
+      </div>
+      <div>
+        <label for="catPidSystems">PID systems (additionalProperty: pidSystem)</label>
+        <input type="text" id="catPidSystems" />
+      </div>
+      <div>
+        <label for="catAidSystems">Author ID systems (additionalProperty: aidSystem)</label>
+        <input type="text" id="catAidSystems" placeholder="e.g., ORCID" />
+      </div>
+    </div>
+
+    <h3>Providers, institutions &amp; funders</h3>
+    <label for="catProviders">Institutions <span class="hint">(One per line: Name | URL | Country | Identifier | Responsibility)</span></label>
+    <textarea id="catProviders" rows="3"></textarea>
+
+    <label for="catFunders">Funding information <span class="hint">(One per line: Funder Name | Funder Identifier, e.g. ROR)</span></label>
+    <textarea id="catFunders" rows="2"></textarea>
+
+    <h3>Access, licenses &amp; policies</h3>
+    <div class="row">
+      <div>
+        <label for="catLicenses">Licenses (license - comma-separated URLs)</label>
+        <input type="text" id="catLicenses" />
+      </div>
+      <div>
+        <label for="catAccess">Access types (conditionsOfAccess)</label>
+        <input type="text" id="catAccess" />
+      </div>
+    </div>
+
+    <label for="catPolicies">Policies &amp; guidelines <span class="hint">(one per line: Name | URL)</span></label>
+    <textarea id="catPolicies" rows="3"></textarea>
+
+    <h3>Contacts, APIs, software &amp; standards</h3>
+    <div class="row">
+      <div>
+        <label for="catContacts">Contacts (contactPoint - comma-separated emails/URLs)</label>
+        <input type="text" id="catContacts" />
+      </div>
+      <div>
+        <label for="catSoftware">Repository software (additionalProperty: software)</label>
+        <input type="text" id="catSoftware" />
+      </div>
+    </div>
+
+    <label for="catApis">APIs &amp; syndications <span class="hint">(one per line: Type | URL)</span></label>
+    <textarea id="catApis" rows="2"></textarea>
+
+    <label for="catStandards">Metadata standards <span class="hint">(one per line: Name | URL)</span></label>
+    <textarea id="catStandards" rows="3"></textarea>
+
+    <h3>Quality, relations &amp; additional context</h3>
+    <div class="row">
+      <div>
+        <label for="catCertificates">Certificates (additionalProperty: certificate)</label>
+        <input type="text" id="catCertificates" placeholder="e.g., CoreTrustSeal" />
+      </div>
+      <div>
+        <label for="catQualityMeasures">Quality management measures</label>
+        <input type="text" id="catQualityMeasures" />
+      </div>
+    </div>
+
+    <label for="catRelatedRepos">Related repositories <span class="hint">(one per line: Name | Identifier/URL)</span></label>
+    <textarea id="catRelatedRepos" rows="2"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="catSize">Repository size (additionalProperty: size)</label>
+        <input type="text" id="catSize" />
+      </div>
+      <div>
+        <label for="catRepoType">Repository/provider type (additionalType)</label>
+        <input type="text" id="catRepoType" />
+      </div>
+    </div>
+
+    <label for="catRemarks">Remarks / certifications (comment)</label>
+    <textarea id="catRemarks" rows="2"></textarea>
+
+    <button type="button" onclick="generateJsonLd()">Generate JSON-LD</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Generated HTML-embedded JSON-LD</legend>
+    <p>This script block is dynamically injected into the page head and updates live as you edit fields.</p>
+    <textarea id="jsonLdOutput" rows="24" readonly></textarea>
+    <button type="button" class="secondary" onclick="copyJsonLd()">Copy JSON-LD snippet</button>
+    <span id="copyFeedback"></span>
+  </fieldset>
+
+  <script>
+    function setStatus(type, htmlMessage) {
+      const statusEl = document.getElementById("fetchStatus");
+      statusEl.className = `status-msg visible status-${type}`;
+      statusEl.innerHTML = htmlMessage;
+    }
+
+    function getXmlElements(parent, localName) {
+      if (!parent) return [];
+      const nsMatches = Array.from(parent.getElementsByTagNameNS("*", localName));
+      if (nsMatches.length) return nsMatches;
+      return Array.from(parent.getElementsByTagName("*")).filter(el => el.localName === localName);
+    }
+
+    function getXmlText(parent, localName) {
+      const matches = getXmlElements(parent, localName);
+      return matches.length ? matches[0].textContent.trim() : "";
+    }
+
+    function getXmlAllText(parent, localName) {
+      return getXmlElements(parent, localName)
+        .map(el => el.textContent.trim())
+        .filter(Boolean);
+    }
+
+    function normalizeLang(code) {
+      const map = {
+        eng: "en", nor: "no", nob: "nb", nno: "nn",
+        deu: "de", ger: "de", fra: "fr", fre: "fr",
+        spa: "es", swe: "sv", dan: "da", ita: "it",
+        nld: "nl", fin: "fi", por: "pt"
+      };
+      const clean = String(code || "").toLowerCase().trim();
+      return map[clean] || clean;
+    }
+
+    function formatRe3dataUrl(id) {
+      const clean = String(id || "").trim();
+      if (!clean) return "";
+      return "https://www.re3data.org/repository/" + clean.replace(/^\/+/, "");
+    }
+
+    function formatRorUrl(id) {
+      const clean = String(id || "").trim().replace(/^ROR:/i, "").replace(/^\/+/, "");
+      if (!clean) return "";
+      return "https://ror.org/" + clean;
+    }
+
+    function splitCsv(inputId) {
+      const value = document.getElementById(inputId).value || "";
+      return value.split(",").map(s => s.trim()).filter(Boolean);
+    }
+
+    function splitPipeLine(line) {
+      const trimmed = String(line || "").trim();
+      if (!trimmed) return ["", ""];
+      const idx = trimmed.indexOf("|");
+      if (idx === -1) return [trimmed, ""];
+      return [trimmed.slice(0, idx).trim(), trimmed.slice(idx + 1).trim()];
+    }
+
+    function singleOrArray(arr) {
+      if (!Array.isArray(arr)) return arr;
+      if (arr.length === 0) return undefined;
+      if (arr.length === 1) return arr[0];
+      return arr;
+    }
+
+    function resolveXmlFetchUrl(input) {
+      const raw = String(input || "").trim();
+      if (!raw) return "";
+
+      if (/^(r3d)?\d+$/i.test(raw)) {
+        const numericId = raw.replace(/^r3d/i, "");
+        return `https://www.re3data.org/api/v40/repository/${numericId}`;
+      }
+
+      const webPageMatch = raw.match(/^https?:\/\/(?:www\.)?re3data\.org\/repository\/(?:r3d)?(\d+)\/?$/i);
+      if (webPageMatch) {
+        return `https://www.re3data.org/api/v40/repository/${webPageMatch[1]}`;
+      }
+
+      return raw;
+    }
+
+    function isXmlPayload(contentType, bodyText) {
+      const ct = String(contentType || "").toLowerCase();
+      const trimmed = String(bodyText || "").trim();
+
+      if (ct.includes("xml")) return true;
+      if (trimmed.startsWith("<?xml") || trimmed.startsWith("<r3d:") || trimmed.startsWith("<re3data")) {
+        return true;
+      }
+      return false;
+    }
+
+    async function fetchWithTimeout(url, ms = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function fetchDirectOrProxied(targetUrl, allowProxy) {
+      // 1. Try direct fetch first (no custom headers to avoid CORS preflight failures)
+      try {
+        const directRes = await fetchWithTimeout(targetUrl);
+        if (!directRes.ok) {
+          throw new Error(`HTTP ${directRes.status} (${directRes.statusText})`);
+        }
+        const text = await directRes.text();
+        const ct = directRes.headers.get("content-type") || "";
+        if (!isXmlPayload(ct, text)) {
+          throw new Error(`Non-XML response (${ct || "unknown type"})`);
+        }
+        return { text, ct, viaProxy: false };
+      } catch (directErr) {
+        const isRemoteHttp = /^https?:\/\//i.test(targetUrl);
+        if (!allowProxy || !isRemoteHttp) {
+          throw directErr;
+        }
+
+        // 2. Fallback through public CORS proxies (both raw and JSON-wrapped endpoints)
+        const proxyAttempts = [
+          async () => {
+            const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            return data && data.contents ? data.contents : "";
+          },
+          async () => {
+            const res = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.text();
+          },
+          async () => {
+            const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.text();
+          }
+        ];
+
+        for (const attempt of proxyAttempts) {
+          try {
+            const text = await attempt();
+            if (isXmlPayload("", text)) {
+              return { text, ct: "application/xml", viaProxy: true };
+            }
+          } catch (_) {
+            // Try next proxy
+          }
+        }
+
+        throw new Error(`${directErr.message} (direct request blocked by browser CORS and public proxies unreachable)`);
+      }
+    }
+
+    async function fetchXmlFromSource() {
+      const rawInput = document.getElementById("xmlSourceInput").value.trim();
+      const allowProxy = document.getElementById("useCorsProxy").checked;
+
+      if (!rawInput) {
+        setStatus("error", "Please enter an API URL, re3data ID, or local file path.");
+        return;
+      }
+
+      const fetchUrl = resolveXmlFetchUrl(rawInput);
+      document.getElementById("xmlSourceInput").value = fetchUrl;
+
+      setStatus("info", `Fetching XML from <code>${fetchUrl}</code>...`);
+
+      try {
+        const { text, viaProxy } = await fetchDirectOrProxied(fetchUrl, allowProxy);
+        document.getElementById("xmlInput").value = text;
+        parseXmlToForm();
+
+        const sourceNote = viaProxy ? " via CORS proxy" : " directly";
+        setStatus("ok", `Successfully fetched and parsed XML${sourceNote} from <code>${fetchUrl}</code>.`);
+      } catch (err) {
+        const isFileProtocol = window.location.protocol === "file:";
+        const localHint = isFileProtocol && !/^https?:\/\//i.test(fetchUrl)
+          ? " You opened this page via <code>file://</code>, which blocks local <code>fetch()</code>. Use the <strong>Choose File</strong> button below or serve via <code>http://localhost</code>."
+          : " Use the <strong>Choose File</strong> button below to load a saved XML file or paste the XML directly.";
+        setStatus("error", `Fetch failed: ${err.message}.${localHint}`);
+      }
+    }
+
+    document.getElementById("xmlFilePicker").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        document.getElementById("xmlInput").value = evt.target.result;
+        parseXmlToForm();
+        setStatus("ok", `Loaded and parsed local file <code>${file.name}</code>.`);
+      };
+      reader.onerror = function () {
+        setStatus("error", `Could not read file <code>${file.name}</code>.`);
+      };
+      reader.readAsText(file);
+    });
+
+    function clearForm() {
+      const ids = [
+        "catId", "r3dIdentifier", "catName", "catAltName", "catUrl", "catExtraIds",
+        "catDatePublished", "catDateModified", "catLang", "catDesc",
+        "catSubjects", "catKeywords", "catContentTypes", "catPidSystems", "catAidSystems",
+        "catProviders", "catFunders", "catLicenses", "catAccess", "catPolicies",
+        "catContacts", "catSoftware", "catApis", "catStandards",
+        "catCertificates", "catQualityMeasures", "catRelatedRepos",
+        "catSize", "catRepoType", "catRemarks", "jsonLdOutput"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    }
+
+    function parseXmlToForm() {
+      const xmlString = document.getElementById("xmlInput").value.trim();
+      if (!xmlString) {
+        clearForm();
+        return;
+      }
+
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlString, "application/xml");
+
+      if (xmlDoc.querySelector("parsererror")) {
+        setStatus("error", "Invalid XML: Could not parse the XML document.");
+        return;
+      }
+
+      const repoNode = getXmlElements(xmlDoc.documentElement, "repository")[0] || xmlDoc.documentElement;
+
+      const r3dId = getXmlText(repoNode, "re3data");
+      const repoName = getXmlText(repoNode, "repositoryName");
+      const repoUrl = getXmlText(repoNode, "repositoryUrl");
+      const repoDescription = getXmlText(repoNode, "description");
+      const repoEntryDate = getXmlText(repoNode, "entryDate");
+      const repoLastUpdate = getXmlText(repoNode, "lastUpdate");
+      const repoLanguages = getXmlAllText(repoNode, "repositoryLanguage").map(normalizeLang);
+
+      document.getElementById("r3dIdentifier").value = r3dId;
+      document.getElementById("catId").value = formatRe3dataUrl(r3dId);
+      document.getElementById("catName").value = repoName;
+      document.getElementById("catAltName").value = getXmlAllText(repoNode, "additionalName").join(", ");
+      document.getElementById("catUrl").value = repoUrl;
+
+      const extraIds = [
+        ...getXmlAllText(repoNode, "repositoryIdentifier"),
+        ...getXmlAllText(repoNode, "doi").map(d => d.startsWith("http") ? d : `DOI:${d}`)
+      ];
+      document.getElementById("catExtraIds").value = extraIds.join(", ");
+
+      document.getElementById("catDatePublished").value = repoEntryDate;
+      document.getElementById("catDateModified").value = repoLastUpdate || new Date().toISOString().slice(0, 10);
+      document.getElementById("catLang").value = repoLanguages.length ? repoLanguages.join(", ") : "en";
+      document.getElementById("catDesc").value = repoDescription;
+
+      const subjectLines = getXmlElements(repoNode, "subject").map(node => {
+        const scheme = node.getAttribute("subjectScheme") || "";
+        const subId = getXmlText(node, "subjectId");
+        const subName = getXmlText(node, "subjectName");
+        const label = subName ? (subId ? `${subId} ${subName}` : subName) : node.textContent.trim();
+        return scheme ? `${scheme} | ${label}` : label;
+      });
+      document.getElementById("catSubjects").value = subjectLines.join("
+");
+
+      document.getElementById("catKeywords").value = getXmlAllText(repoNode, "keyword").join(", ");
+
+      const contentTypes = getXmlElements(repoNode, "contentType")
+        .map(node => getXmlText(node, "contentTypeName") || node.textContent.trim())
+        .filter(Boolean);
+      document.getElementById("catContentTypes").value = contentTypes.join(", ");
+
+      document.getElementById("catPidSystems").value = getXmlAllText(repoNode, "pidSystem").join(", ");
+      document.getElementById("catAidSystems").value = getXmlAllText(repoNode, "aidSystem").join(", ");
+
+      const institutionLines = getXmlElements(repoNode, "institution").map(inst => {
+        const name = getXmlText(inst, "institutionName");
+        const url = getXmlText(inst, "institutionUrl") || getXmlText(inst, "institutionURL") || getXmlText(inst, "institutionIdentifierUrl");
+        const country = getXmlText(inst, "institutionCountry");
+        const idType = getXmlText(inst, "institutionIdentifierType");
+        const idUrl = getXmlText(inst, "institutionIdentifierUrl");
+        let id = "";
+        if (idType && idUrl) {
+          const code = idUrl.split("/").filter(Boolean).pop();
+          id = `${idType}:${code}`;
+        } else {
+          id = getXmlText(inst, "institutionIdentifier");
+        }
+        const resp = getXmlAllText(inst, "responsibilityType").join(",");
+        return [name, url, country, id, resp].join(" | ");
+      });
+      document.getElementById("catProviders").value = institutionLines.join("
+");
+
+      const funderLines = getXmlElements(repoNode, "fundingInformation").map(f => {
+        const name = getXmlText(f, "funderName");
+        const id = getXmlText(f, "funderIdentifier") || getXmlText(f, "funderIdentifierUrl");
+        return id ? `${name} | ${id}` : name;
+      });
+      document.getElementById("catFunders").value = funderLines.join("
+");
+
+      const licenseUrls = [
+        ...getXmlAllText(repoNode, "dataLicenseUrl"),
+        ...getXmlAllText(repoNode, "dataLicenseURL"),
+        ...getXmlAllText(repoNode, "databaseLicenseUrl"),
+        ...getXmlAllText(repoNode, "databaseLicenseURL")
+      ].filter((value, index, arr) => arr.indexOf(value) === index);
+      document.getElementById("catLicenses").value = licenseUrls.join(", ");
+
+      const dbAccess = getXmlAllText(repoNode, "databaseAccessType").map(v => `database:${v}`);
+      const dataAccess = getXmlAllText(repoNode, "dataAccessType").map(v => `data:${v}`);
+      document.getElementById("catAccess").value = [...dbAccess, ...dataAccess].join(", ");
+
+      const policyLines = [];
+      const mission = getXmlText(repoNode, "missionStatementUrl") || getXmlText(repoNode, "missionStatementURL");
+      if (mission) policyLines.push(`Mission Statement | ${mission}`);
+
+      const citation = getXmlText(repoNode, "citationGuidelineUrl") || getXmlText(repoNode, "citationGuidelineURL");
+      if (citation) policyLines.push(`Citation Guidelines | ${citation}`);
+
+      getXmlElements(repoNode, "policy").forEach(policy => {
+        const name = getXmlText(policy, "policyName");
+        const url = getXmlText(policy, "policyUrl") || getXmlText(policy, "policyURL");
+        if (name || url) policyLines.push(`${name} | ${url}`);
+      });
+      document.getElementById("catPolicies").value = policyLines.join("
+");
+
+      const contactElements = getXmlElements(repoNode, "repositoryContact");
+      const contacts = contactElements
+        .map(node => getXmlText(node, "repositoryContactInformation") || node.textContent.trim())
+        .filter(Boolean);
+      document.getElementById("catContacts").value = contacts.join(", ");
+
+      const softwareList = [
+        ...getXmlAllText(repoNode, "software"),
+        ...getXmlAllText(repoNode, "softwareName")
+      ];
+      document.getElementById("catSoftware").value = softwareList.join(", ");
+
+      const apiLines = getXmlElements(repoNode, "api").map(node => {
+        const type = getXmlText(node, "apiType") || node.getAttribute("apiType") || "API";
+        const url = getXmlText(node, "apiUrl") || node.textContent.trim();
+        return `${type} | ${url}`;
+      });
+
+      const syndicationLines = getXmlElements(repoNode, "syndication").map(node => {
+        const type = getXmlText(node, "syndicationType") || node.getAttribute("syndicationType") || "Syndication";
+        const url = getXmlText(node, "syndicationUrl") || node.textContent.trim();
+        return `${type} | ${url}`;
+      });
+      document.getElementById("catApis").value = [...apiLines, ...syndicationLines].join("
+");
+
+      const standardLines = getXmlElements(repoNode, "metadataStandard").map(node => {
+        const name = getXmlText(node, "metadataStandardName");
+        const url = getXmlText(node, "metadataStandardUrl") || getXmlText(node, "metadataStandardURL");
+        return `${name} | ${url}`;
+      });
+      document.getElementById("catStandards").value = standardLines.join("
+");
+
+      document.getElementById("catCertificates").value = getXmlAllText(repoNode, "certificate").join(", ");
+      document.getElementById("catQualityMeasures").value = getXmlAllText(repoNode, "qualityManagementMeasure").join(", ");
+
+      const relatedRepoLines = getXmlElements(repoNode, "relatedRepository").map(node => {
+        const name = getXmlText(node, "relatedRepositoryName");
+        const id = getXmlText(node, "relatedRepositoryIdentifier");
+        return id ? `${name} | ${id}` : name;
+      });
+      document.getElementById("catRelatedRepos").value = relatedRepoLines.join("
+");
+
+      document.getElementById("catSize").value = getXmlText(repoNode, "size");
+      const repoTypes = [
+        ...getXmlAllText(repoNode, "type"),
+        ...getXmlAllText(repoNode, "providerType")
+      ];
+      document.getElementById("catRepoType").value = repoTypes.join(", ");
+      document.getElementById("catRemarks").value = getXmlText(repoNode, "remarks");
+
+      generateJsonLd();
+    }
+
+    function generateJsonLd() {
+      const altNames = splitCsv("catAltName");
+      const keywords = splitCsv("catKeywords");
+      const langs = splitCsv("catLang");
+      const contentTypes = splitCsv("catContentTypes");
+      const licenses = splitCsv("catLicenses");
+      const accessTypes = splitCsv("catAccess");
+
+      const about = (document.getElementById("catSubjects").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [scheme, name] = splitPipeLine(line);
+          return {
+            "@type": "DefinedTerm",
+            name: name || scheme || "",
+            ...(name && scheme ? { inDefinedTermSet: scheme } : {})
+          };
+        });
+
+      const providers = (document.getElementById("catProviders").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [name, url, country, rawId, resp] = line.split("|").map(s => s.trim());
+          const org = {
+            "@type": "Organization",
+            name: name || "",
+            ...(url ? { url } : {})
+          };
+          if (country) {
+            org.address = {
+              "@type": "PostalAddress",
+              addressCountry: country
+            };
+          }
+          if (rawId) {
+            org.identifier = rawId;
+            if (String(rawId).startsWith("ROR:")) {
+              org.sameAs = formatRorUrl(rawId);
+            }
+          }
+          if (resp) {
+            org.disambiguatingDescription = "Responsibility: " + resp;
+          }
+          return org;
+        });
+
+      const funders = (document.getElementById("catFunders").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [name, rawId] = line.split("|").map(s => s.trim());
+          const funder = {
+            "@type": "Organization",
+            name: name || ""
+          };
+          if (rawId) {
+            funder.identifier = rawId;
+            if (String(rawId).startsWith("ROR:")) {
+              funder.sameAs = formatRorUrl(rawId);
+            }
+          }
+          return funder;
+        });
+
+      const policies = (document.getElementById("catPolicies").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [name, url] = line.split("|").map(s => s.trim());
+          return {
+            "@type": "CreativeWork",
+            name: name || "Policy",
+            ...(url ? { url } : {})
+          };
+        });
+
+      const contactPoints = splitCsv("catContacts").map(value => {
+        const isEmail = value.includes("@") && !value.startsWith("http");
+        return {
+          "@type": "ContactPoint",
+          ...(isEmail ? { email: value } : { url: value }),
+          contactType: "customer support"
+        };
+      });
+
+      const distributions = (document.getElementById("catApis").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [apiType, contentUrl] = line.split("|").map(s => s.trim());
+          return {
+            "@type": "DataDownload",
+            name: apiType ? `${apiType} Endpoint` : "API Endpoint",
+            ...(apiType ? { encodingFormat: apiType } : {}),
+            ...(contentUrl ? { contentUrl } : {})
+          };
+        });
+
+      const relatedRepos = (document.getElementById("catRelatedRepos").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const [name, rawId] = line.split("|").map(s => s.trim());
+          const rel = {
+            "@type": "DataCatalog",
+            name: name || ""
+          };
+          if (rawId) {
+            rel.identifier = rawId;
+            if (String(rawId).startsWith("r3d")) {
+              rel["@id"] = formatRe3dataUrl(rawId);
+              rel.url = formatRe3dataUrl(rawId);
+            } else if (String(rawId).startsWith("http")) {
+              rel.url = rawId;
+            }
+          }
+          return rel;
+        });
+
+      const additionalProps = [];
+
+      const pidSystems = document.getElementById("catPidSystems").value.trim();
+      if (pidSystems) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "pidSystem",
+          name: "Persistent Identifier System",
+          value: pidSystems
+        });
+      }
+
+      const aidSystems = document.getElementById("catAidSystems").value.trim();
+      if (aidSystems) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "aidSystem",
+          name: "Author Identifier System",
+          value: aidSystems
+        });
+      }
+
+      const software = document.getElementById("catSoftware").value.trim();
+      if (software) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "software",
+          name: "Repository Software",
+          value: software
+        });
+      }
+
+      const certificates = document.getElementById("catCertificates").value.trim();
+      if (certificates) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "certificate",
+          name: "Repository Certificate",
+          value: certificates
+        });
+      }
+
+      const qualityMeasures = document.getElementById("catQualityMeasures").value.trim();
+      if (qualityMeasures) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "qualityManagementMeasure",
+          name: "Quality Management Measure",
+          value: qualityMeasures
+        });
+      }
+
+      const size = document.getElementById("catSize").value.trim();
+      if (size) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "size",
+          name: "Repository Size",
+          value: size
+        });
+      }
+
+      const repoTypeValue = document.getElementById("catRepoType").value.trim();
+      if (repoTypeValue) {
+        additionalProps.push({
+          "@type": "PropertyValue",
+          propertyID: "repositoryType",
+          name: "Repository & Provider Type",
+          value: repoTypeValue
+        });
+      }
+
+      (document.getElementById("catStandards").value || "")
+        .split(/?
+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .forEach(line => {
+          const [stdName, stdUrl] = line.split("|").map(s => s.trim());
+          additionalProps.push({
+            "@type": "PropertyValue",
+            propertyID: "metadataStandard",
+            name: stdName || "Metadata Standard",
+            value: stdUrl || stdName || ""
+          });
+        });
+
+      const r3dId = document.getElementById("r3dIdentifier").value.trim();
+      const extraIds = splitCsv("catExtraIds");
+      const identifierList = [];
+
+      if (r3dId) {
+        identifierList.push({
+          "@type": "PropertyValue",
+          propertyID: "re3data",
+          value: r3dId,
+          url: formatRe3dataUrl(r3dId)
+        });
+      }
+
+      extraIds.forEach(id => {
+        if (id.includes(":")) {
+          const splitIndex = id.indexOf(":");
+          const prefix = id.slice(0, splitIndex).trim();
+          const value = id.slice(splitIndex + 1).trim();
+          identifierList.push({
+            "@type": "PropertyValue",
+            propertyID: prefix,
+            value: value
+          });
+        } else {
+          identifierList.push(id);
+        }
+      });
+
+      const remarks = document.getElementById("catRemarks").value.trim();
+
+      const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "DataCatalog",
+        "@id": document.getElementById("catId").value.trim() || undefined,
+        identifier: singleOrArray(identifierList),
+        name: document.getElementById("catName").value.trim() || undefined,
+        alternateName: singleOrArray(altNames),
+        url: document.getElementById("catUrl").value.trim() || undefined,
+        description: document.getElementById("catDesc").value.trim() || undefined,
+        datePublished: document.getElementById("catDatePublished").value || undefined,
+        dateModified: document.getElementById("catDateModified").value || undefined,
+        inLanguage: singleOrArray(langs),
+        about: about.length ? about : undefined,
+        keywords: keywords.length ? keywords : undefined,
+        encodingFormat: contentTypes.length ? contentTypes : undefined,
+        license: singleOrArray(licenses),
+        isAccessibleForFree: accessTypes.some(a => String(a).toLowerCase().includes("open")) ? true : undefined,
+        conditionsOfAccess: accessTypes.length ? accessTypes.join(", ") : undefined,
+        publishingPrinciples: policies.length ? policies : undefined,
+        provider: singleOrArray(providers),
+        funder: singleOrArray(funders),
+        contactPoint: contactPoints.length ? contactPoints : undefined,
+        distribution: distributions.length ? distributions : undefined,
+        isPartOf: singleOrArray(relatedRepos),
+        additionalProperty: additionalProps.length ? additionalProps : undefined,
+        comment: remarks || undefined
+      };
+
+      const formattedJson = JSON.stringify(jsonLd, null, 2);
+      document.getElementById("jsonLdOutput").value = formattedJson;
+
+      const existingTag = document.getElementById("dynamic-datacatalog-jsonld");
+      if (existingTag) {
+        existingTag.textContent = formattedJson;
+      } else {
+        const scriptTag = document.createElement("script");
+        scriptTag.id = "dynamic-datacatalog-jsonld";
+        scriptTag.type = "application/ld+json";
+        scriptTag.textContent = formattedJson;
+        document.head.appendChild(scriptTag);
+      }
+    }
+
+    function copyJsonLd() {
+      const output = document.getElementById("jsonLdOutput");
+      const feedback = document.getElementById("copyFeedback");
+
+      if (!output) return;
+      const text = output.value;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          feedback.textContent = "Copied to clipboard!";
+          setTimeout(() => { feedback.textContent = ""; }, 2500);
+        }).catch(() => {
+          fallbackCopy(text, feedback);
+        });
+      } else {
+        fallbackCopy(text, feedback);
+      }
+    }
+
+    function fallbackCopy(text, feedback) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        feedback.textContent = "Copied to clipboard!";
+      } catch (e) {
+        feedback.textContent = "Copy failed. Select text manually.";
+      }
+      setTimeout(() => { feedback.textContent = ""; }, 2500);
+      document.body.removeChild(textarea);
+    }
+
+    document.getElementById("editorForm").addEventListener("input", generateJsonLd);
+    window.addEventListener("DOMContentLoaded", () => {
+      fetchXmlFromSource();
+    });
+  </script>
+</body>
+</html>
