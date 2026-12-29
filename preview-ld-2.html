@@ -567,6 +567,68 @@
 
   // Vis standardeksempelet umiddelbart når siden lastes
   parseAndRender();
+  async function fetchJsonLdFromUrl() {
+  const url = document.getElementById('urlInput').value.trim();
+  if (!url) {
+    outputEl.innerHTML = '<div class="error">Please enter a valid URL.</div>';
+    return;
+  }
+
+  outputEl.innerHTML = '<div style="color: var(--muted);">Fetching JSON-LD...</div>';
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        // Request JSON-LD directly if the server supports content negotiation (like re3data or schema.org)
+        'Accept': 'application/ld+json, application/json, text/html;q=0.9'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    const rawText = await response.text();
+
+    // Case A: The URL returned raw JSON or JSON-LD directly
+    if (contentType.includes('application/ld+json') || contentType.includes('application/json') || rawText.trim().startsWith('{')) {
+      inputEl.value = rawText;
+      parseAndRender();
+      return;
+    }
+
+    // Case B: The URL returned an HTML webpage -> extract <script type="application/ld+json"> tags
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(rawText, 'text/html');
+    const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+
+    if (scripts.length === 0) {
+      outputEl.innerHTML = '<div class="error">No <code>&lt;script type="application/ld+json"&gt;</code> tags found on that page.</div>';
+      return;
+    }
+
+    // If multiple JSON-LD blocks exist on the page, combine them into an array; otherwise use the single block
+    if (scripts.length === 1) {
+      inputEl.value = scripts[0].textContent.trim();
+    } else {
+      const combined = Array.from(scripts).map(s => JSON.parse(s.textContent));
+      inputEl.value = JSON.stringify(combined, null, 2);
+    }
+
+    parseAndRender();
+
+  } catch (err) {
+    outputEl.innerHTML = `
+      <div class="error">
+        <strong>Fetch Error:</strong> ${err.message}<br><br>
+        <small>Note: If fetching from an external website in the browser, the target server must allow <strong>CORS</strong> (Cross-Origin Resource Sharing).</small>
+      </div>`;
+  }
+}
+
+document.getElementById('fetchBtn').addEventListener('click', fetchJsonLdFromUrl);
+
 </script>
 
 </body>
