@@ -196,16 +196,17 @@
   <div class="layout">
     <!-- Input Column -->
     <div class="panel">
+       <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
+  <label for="urlInput" style="display:block; font-weight:600; margin-bottom:0.5rem;">
+    Fetch JSON-LD from URL:
+  </label>
     <input type="url" id="urlInput" placeholder="https://example.com" 
            style="flex: 1; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem;">
     <button id="fetchBtn" type="button">Fetch</button>
   <label for="jsonInput" style="display:block; font-weight:600; margin-bottom:0.5rem;">
         Paste JSON-LD (with or without &lt;script&gt; tags):
       </label>
-      <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
-  <label for="urlInput" style="display:block; font-weight:600; margin-bottom:0.5rem;">
-    Fetch JSON-LD from URL:
-  </label>
+     
 </div>
       <textarea id="jsonInput" spellcheck="false"><script type="application/ld+json">
 {
