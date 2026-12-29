@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fetch, edit, and convert re3data v4 XML to DataCatalog JSON-LD</title>
+  <title>Copy, edit, and paste from re3data v4 to DataCatalog JSON-LD</title>
   <style>
     :root {
       --bg: #f7f8fa;
@@ -87,7 +87,7 @@
       font-size: 0.8rem;
     }
 
-    input[type="text"], input[type="url"], input[type="date"], textarea {
+    input, textarea {
       width: 100%;
       margin-top: 0.35rem;
       padding: 0.65rem 0.7rem;
@@ -121,70 +121,6 @@
     }
     button.secondary:hover { background: var(--secondary-dark); }
 
-    .fetch-bar {
-      display: flex;
-      gap: 0.5rem;
-      align-items: stretch;
-      margin-top: 0.35rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .fetch-bar input {
-      margin-top: 0;
-      flex: 1;
-    }
-
-    .fetch-bar button {
-      margin-top: 0;
-      white-space: nowrap;
-    }
-
-    .fetch-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      font-size: 0.85rem;
-      margin-bottom: 0.65rem;
-      color: var(--muted);
-    }
-
-    .fetch-options label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .file-upload-box {
-      background: #f8fafc;
-      border: 1px dashed #b8c2ce;
-      border-radius: 6px;
-      padding: 0.65rem 0.85rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.86rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .status-msg {
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      padding: 0.6rem 0.75rem;
-      border-radius: 6px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .status-msg.visible { display: block; }
-    .status-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
-    .status-ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
-
     .row {
       display: flex;
       gap: 1rem;
@@ -206,54 +142,18 @@
     }
 
     @media (max-width: 700px) {
-      .row, .fetch-bar {
+      .row {
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Tool for converting re3data v4 metadata to JSON-LD</h1>
-  <p>
-    <strong>STEP 1)</strong> Fetch directly from an extensionless re3data API endpoint (e.g. <code>https://www.re3data.org/api/v40/repository/100000001</code>), enter a repository ID (<code>r3d100000001</code> or <code>100000001</code>), or choose a local XML file.
-    <strong>STEP 2)</strong> Review and edit the harvested fields.
-    <strong>STEP 3)</strong> Copy and verify the generated Schema.org <code>DataCatalog</code> JSON-LD.
-  </p>
-
-  <fieldset>
-    <legend>1. Fetch, upload, or paste re3data v4 XML</legend>
-
-    <label for="xmlSourceInput">
-      API Endpoint URL, re3data ID, or Local Path
-      <span class="hint">(works with extensionless URLs like <code>https://www.re3data.org/api/v40/repository/100000001</code>)</span>
-    </label>
-    <div class="fetch-bar">
-      <input type="text" id="xmlSourceInput" value="https://www.re3data.org/api/v40/repository/100000001" placeholder="https://www.re3data.org/api/v40/repository/100000001" />
-      <button type="button" onclick="fetchXmlFromSource()">Fetch &amp; Parse XML</button>
-    </div>
-
-    <div class="fetch-options">
-      <label>
-        <input type="checkbox" id="useCorsProxy" checked />
-        Auto-fallback to public CORS proxy if <code>re3data.org</code> blocks direct browser <code>fetch()</code>
-      </label>
-    </div>
-
-    <div class="file-upload-box">
-      <strong>Or load a saved XML file from your computer (works offline / <code>file://</code>):</strong>
-      <input type="file" id="xmlFilePicker" accept=".xml,text/xml,application/xml" />
-    </div>
-
-    <div id="fetchStatus" class="status-msg"></div>
-
-    <label for="xmlInput">Raw re3data v4 XML (populated automatically on fetch/upload, or paste here):</label>
-    <textarea id="xmlInput" rows="12" placeholder="Paste raw XML here or click Fetch &amp; Parse XML above..."></textarea>
-    <button type="button" onclick="parseXmlToForm()">Parse XML into editor</button>
-  </fieldset>
+  <h1>Add metadata and get JSON-LD</h1>
 
   <fieldset id="editorForm">
-    <legend>2. Edit harvested metadata &amp; supplement</legend>
+    <legend>Add and edit metadata</legend>
 
     <h3>Core identity &amp; dates</h3>
     <div class="row">
@@ -285,7 +185,7 @@
       </div>
       <div>
         <label for="catExtraIds">Additional repository identifiers (comma-separated)</label>
-        <input type="text" id="catExtraIds" placeholder="e.g., DOI:10.17616/R31NJCHT" />
+        <input type="text" id="catExtraIds" placeholder="e.g., FAIRsharing_doi:10.25504/FAIRsharing.7850c8" />
       </div>
     </div>
 
@@ -316,7 +216,7 @@
 
     <div class="row">
       <div>
-        <label for="catContentTypes">Content types / COAR (encodingFormat - comma-separated)</label>
+        <label for="catContentTypes">Content types / COAR v3.1 (encodingFormat - comma-separated)</label>
         <input type="text" id="catContentTypes" />
       </div>
       <div>
@@ -410,12 +310,6 @@
   </fieldset>
 
   <script>
-    function setStatus(type, htmlMessage) {
-      const statusEl = document.getElementById("fetchStatus");
-      statusEl.className = `status-msg visible status-${type}`;
-      statusEl.innerHTML = htmlMessage;
-    }
-
     function getXmlElements(parent, localName) {
       if (!parent) return [];
       const nsMatches = Array.from(parent.getElementsByTagNameNS("*", localName));
@@ -436,10 +330,21 @@
 
     function normalizeLang(code) {
       const map = {
-        eng: "en", nor: "no", nob: "nb", nno: "nn",
-        deu: "de", ger: "de", fra: "fr", fre: "fr",
-        spa: "es", swe: "sv", dan: "da", ita: "it",
-        nld: "nl", fin: "fi", por: "pt"
+        eng: "en",
+        nor: "no",
+        nob: "nb",
+        nno: "nn",
+        deu: "de",
+        ger: "de",
+        fra: "fr",
+        fre: "fr",
+        spa: "es",
+        swe: "sv",
+        dan: "da",
+        ita: "it",
+        nld: "nl",
+        fin: "fi",
+        por: "pt"
       };
       const clean = String(code || "").toLowerCase().trim();
       return map[clean] || clean;
@@ -477,144 +382,6 @@
       return arr;
     }
 
-    function resolveXmlFetchUrl(input) {
-      const raw = String(input || "").trim();
-      if (!raw) return "";
-
-      if (/^(r3d)?\d+$/i.test(raw)) {
-        const numericId = raw.replace(/^r3d/i, "");
-        return `https://www.re3data.org/api/v40/repository/${numericId}`;
-      }
-
-      const webPageMatch = raw.match(/^https?:\/\/(?:www\.)?re3data\.org\/repository\/(?:r3d)?(\d+)\/?$/i);
-      if (webPageMatch) {
-        return `https://www.re3data.org/api/v40/repository/${webPageMatch[1]}`;
-      }
-
-      return raw;
-    }
-
-    function isXmlPayload(contentType, bodyText) {
-      const ct = String(contentType || "").toLowerCase();
-      const trimmed = String(bodyText || "").trim();
-
-      if (ct.includes("xml")) return true;
-      if (trimmed.startsWith("<?xml") || trimmed.startsWith("<r3d:") || trimmed.startsWith("<re3data")) {
-        return true;
-      }
-      return false;
-    }
-
-    async function fetchWithTimeout(url, ms = 12000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), ms);
-      try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function fetchDirectOrProxied(targetUrl, allowProxy) {
-      // 1. Try direct fetch first (no custom headers to avoid CORS preflight failures)
-      try {
-        const directRes = await fetchWithTimeout(targetUrl);
-        if (!directRes.ok) {
-          throw new Error(`HTTP ${directRes.status} (${directRes.statusText})`);
-        }
-        const text = await directRes.text();
-        const ct = directRes.headers.get("content-type") || "";
-        if (!isXmlPayload(ct, text)) {
-          throw new Error(`Non-XML response (${ct || "unknown type"})`);
-        }
-        return { text, ct, viaProxy: false };
-      } catch (directErr) {
-        const isRemoteHttp = /^https?:\/\//i.test(targetUrl);
-        if (!allowProxy || !isRemoteHttp) {
-          throw directErr;
-        }
-
-        // 2. Fallback through public CORS proxies (both raw and JSON-wrapped endpoints)
-        const proxyAttempts = [
-          async () => {
-            const res = await fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            return data && data.contents ? data.contents : "";
-          },
-          async () => {
-            const res = await fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return await res.text();
-          },
-          async () => {
-            const res = await fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return await res.text();
-          }
-        ];
-
-        for (const attempt of proxyAttempts) {
-          try {
-            const text = await attempt();
-            if (isXmlPayload("", text)) {
-              return { text, ct: "application/xml", viaProxy: true };
-            }
-          } catch (_) {
-            // Try next proxy
-          }
-        }
-
-        throw new Error(`${directErr.message} (direct request blocked by browser CORS and public proxies unreachable)`);
-      }
-    }
-
-    async function fetchXmlFromSource() {
-      const rawInput = document.getElementById("xmlSourceInput").value.trim();
-      const allowProxy = document.getElementById("useCorsProxy").checked;
-
-      if (!rawInput) {
-        setStatus("error", "Please enter an API URL, re3data ID, or local file path.");
-        return;
-      }
-
-      const fetchUrl = resolveXmlFetchUrl(rawInput);
-      document.getElementById("xmlSourceInput").value = fetchUrl;
-
-      setStatus("info", `Fetching XML from <code>${fetchUrl}</code>...`);
-
-      try {
-        const { text, viaProxy } = await fetchDirectOrProxied(fetchUrl, allowProxy);
-        document.getElementById("xmlInput").value = text;
-        parseXmlToForm();
-
-        const sourceNote = viaProxy ? " via CORS proxy" : " directly";
-        setStatus("ok", `Successfully fetched and parsed XML${sourceNote} from <code>${fetchUrl}</code>.`);
-      } catch (err) {
-        const isFileProtocol = window.location.protocol === "file:";
-        const localHint = isFileProtocol && !/^https?:\/\//i.test(fetchUrl)
-          ? " You opened this page via <code>file://</code>, which blocks local <code>fetch()</code>. Use the <strong>Choose File</strong> button below or serve via <code>http://localhost</code>."
-          : " Use the <strong>Choose File</strong> button below to load a saved XML file or paste the XML directly.";
-        setStatus("error", `Fetch failed: ${err.message}.${localHint}`);
-      }
-    }
-
-    document.getElementById("xmlFilePicker").addEventListener("change", function (e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (evt) {
-        document.getElementById("xmlInput").value = evt.target.result;
-        parseXmlToForm();
-        setStatus("ok", `Loaded and parsed local file <code>${file.name}</code>.`);
-      };
-      reader.onerror = function () {
-        setStatus("error", `Could not read file <code>${file.name}</code>.`);
-      };
-      reader.readAsText(file);
-    });
-
     function clearForm() {
       const ids = [
         "catId", "r3dIdentifier", "catName", "catAltName", "catUrl", "catExtraIds",
@@ -642,7 +409,7 @@
       const xmlDoc = parser.parseFromString(xmlString, "application/xml");
 
       if (xmlDoc.querySelector("parsererror")) {
-        setStatus("error", "Invalid XML: Could not parse the XML document.");
+        alert("Invalid XML. Please paste the complete XML source from the re3data API.");
         return;
       }
 
@@ -661,13 +428,7 @@
       document.getElementById("catName").value = repoName;
       document.getElementById("catAltName").value = getXmlAllText(repoNode, "additionalName").join(", ");
       document.getElementById("catUrl").value = repoUrl;
-
-      const extraIds = [
-        ...getXmlAllText(repoNode, "repositoryIdentifier"),
-        ...getXmlAllText(repoNode, "doi").map(d => d.startsWith("http") ? d : `DOI:${d}`)
-      ];
-      document.getElementById("catExtraIds").value = extraIds.join(", ");
-
+      document.getElementById("catExtraIds").value = getXmlAllText(repoNode, "repositoryIdentifier").join(", ");
       document.getElementById("catDatePublished").value = repoEntryDate;
       document.getElementById("catDateModified").value = repoLastUpdate || new Date().toISOString().slice(0, 10);
       document.getElementById("catLang").value = repoLanguages.length ? repoLanguages.join(", ") : "en";
@@ -675,55 +436,35 @@
 
       const subjectLines = getXmlElements(repoNode, "subject").map(node => {
         const scheme = node.getAttribute("subjectScheme") || "";
-        const subId = getXmlText(node, "subjectId");
-        const subName = getXmlText(node, "subjectName");
-        const label = subName ? (subId ? `${subId} ${subName}` : subName) : node.textContent.trim();
-        return scheme ? `${scheme} | ${label}` : label;
+        const value = node.textContent.trim();
+        return scheme ? `${scheme} | ${value}` : value;
       });
-      document.getElementById("catSubjects").value = subjectLines.join("
-");
+      document.getElementById("catSubjects").value = subjectLines.join("\n");
 
       document.getElementById("catKeywords").value = getXmlAllText(repoNode, "keyword").join(", ");
-
-      const contentTypes = getXmlElements(repoNode, "contentType")
-        .map(node => getXmlText(node, "contentTypeName") || node.textContent.trim())
-        .filter(Boolean);
-      document.getElementById("catContentTypes").value = contentTypes.join(", ");
-
+      document.getElementById("catContentTypes").value = getXmlAllText(repoNode, "contentType").join(", ");
       document.getElementById("catPidSystems").value = getXmlAllText(repoNode, "pidSystem").join(", ");
       document.getElementById("catAidSystems").value = getXmlAllText(repoNode, "aidSystem").join(", ");
 
       const institutionLines = getXmlElements(repoNode, "institution").map(inst => {
         const name = getXmlText(inst, "institutionName");
-        const url = getXmlText(inst, "institutionUrl") || getXmlText(inst, "institutionURL") || getXmlText(inst, "institutionIdentifierUrl");
+        const url = getXmlText(inst, "institutionURL");
         const country = getXmlText(inst, "institutionCountry");
-        const idType = getXmlText(inst, "institutionIdentifierType");
-        const idUrl = getXmlText(inst, "institutionIdentifierUrl");
-        let id = "";
-        if (idType && idUrl) {
-          const code = idUrl.split("/").filter(Boolean).pop();
-          id = `${idType}:${code}`;
-        } else {
-          id = getXmlText(inst, "institutionIdentifier");
-        }
+        const id = getXmlText(inst, "institutionIdentifier");
         const resp = getXmlAllText(inst, "responsibilityType").join(",");
         return [name, url, country, id, resp].join(" | ");
       });
-      document.getElementById("catProviders").value = institutionLines.join("
-");
+      document.getElementById("catProviders").value = institutionLines.join("\n");
 
       const funderLines = getXmlElements(repoNode, "fundingInformation").map(f => {
         const name = getXmlText(f, "funderName");
-        const id = getXmlText(f, "funderIdentifier") || getXmlText(f, "funderIdentifierUrl");
+        const id = getXmlText(f, "funderIdentifier");
         return id ? `${name} | ${id}` : name;
       });
-      document.getElementById("catFunders").value = funderLines.join("
-");
+      document.getElementById("catFunders").value = funderLines.join("\n");
 
       const licenseUrls = [
-        ...getXmlAllText(repoNode, "dataLicenseUrl"),
         ...getXmlAllText(repoNode, "dataLicenseURL"),
-        ...getXmlAllText(repoNode, "databaseLicenseUrl"),
         ...getXmlAllText(repoNode, "databaseLicenseURL")
       ].filter((value, index, arr) => arr.indexOf(value) === index);
       document.getElementById("catLicenses").value = licenseUrls.join(", ");
@@ -733,53 +474,41 @@
       document.getElementById("catAccess").value = [...dbAccess, ...dataAccess].join(", ");
 
       const policyLines = [];
-      const mission = getXmlText(repoNode, "missionStatementUrl") || getXmlText(repoNode, "missionStatementURL");
+      const mission = getXmlText(repoNode, "missionStatementURL");
       if (mission) policyLines.push(`Mission Statement | ${mission}`);
 
-      const citation = getXmlText(repoNode, "citationGuidelineUrl") || getXmlText(repoNode, "citationGuidelineURL");
+      const citation = getXmlText(repoNode, "citationGuidelineURL");
       if (citation) policyLines.push(`Citation Guidelines | ${citation}`);
 
       getXmlElements(repoNode, "policy").forEach(policy => {
         const name = getXmlText(policy, "policyName");
-        const url = getXmlText(policy, "policyUrl") || getXmlText(policy, "policyURL");
+        const url = getXmlText(policy, "policyURL");
         if (name || url) policyLines.push(`${name} | ${url}`);
       });
-      document.getElementById("catPolicies").value = policyLines.join("
-");
 
-      const contactElements = getXmlElements(repoNode, "repositoryContact");
-      const contacts = contactElements
-        .map(node => getXmlText(node, "repositoryContactInformation") || node.textContent.trim())
-        .filter(Boolean);
-      document.getElementById("catContacts").value = contacts.join(", ");
+      document.getElementById("catPolicies").value = policyLines.join("\n");
 
-      const softwareList = [
-        ...getXmlAllText(repoNode, "software"),
-        ...getXmlAllText(repoNode, "softwareName")
-      ];
-      document.getElementById("catSoftware").value = softwareList.join(", ");
+      document.getElementById("catContacts").value = getXmlAllText(repoNode, "repositoryContact").join(", ");
+      document.getElementById("catSoftware").value = getXmlAllText(repoNode, "softwareName").join(", ");
 
       const apiLines = getXmlElements(repoNode, "api").map(node => {
-        const type = getXmlText(node, "apiType") || node.getAttribute("apiType") || "API";
-        const url = getXmlText(node, "apiUrl") || node.textContent.trim();
-        return `${type} | ${url}`;
+        const type = node.getAttribute("apiType") || "API";
+        return `${type} | ${node.textContent.trim()}`;
       });
 
       const syndicationLines = getXmlElements(repoNode, "syndication").map(node => {
-        const type = getXmlText(node, "syndicationType") || node.getAttribute("syndicationType") || "Syndication";
-        const url = getXmlText(node, "syndicationUrl") || node.textContent.trim();
-        return `${type} | ${url}`;
+        const type = node.getAttribute("syndicationType") || "Syndication";
+        return `${type} | ${node.textContent.trim()}`;
       });
-      document.getElementById("catApis").value = [...apiLines, ...syndicationLines].join("
-");
+
+      document.getElementById("catApis").value = [...apiLines, ...syndicationLines].join("\n");
 
       const standardLines = getXmlElements(repoNode, "metadataStandard").map(node => {
         const name = getXmlText(node, "metadataStandardName");
-        const url = getXmlText(node, "metadataStandardUrl") || getXmlText(node, "metadataStandardURL");
+        const url = getXmlText(node, "metadataStandardURL");
         return `${name} | ${url}`;
       });
-      document.getElementById("catStandards").value = standardLines.join("
-");
+      document.getElementById("catStandards").value = standardLines.join("\n");
 
       document.getElementById("catCertificates").value = getXmlAllText(repoNode, "certificate").join(", ");
       document.getElementById("catQualityMeasures").value = getXmlAllText(repoNode, "qualityManagementMeasure").join(", ");
@@ -789,8 +518,7 @@
         const id = getXmlText(node, "relatedRepositoryIdentifier");
         return id ? `${name} | ${id}` : name;
       });
-      document.getElementById("catRelatedRepos").value = relatedRepoLines.join("
-");
+      document.getElementById("catRelatedRepos").value = relatedRepoLines.join("\n");
 
       document.getElementById("catSize").value = getXmlText(repoNode, "size");
       const repoTypes = [
@@ -812,8 +540,7 @@
       const accessTypes = splitCsv("catAccess");
 
       const about = (document.getElementById("catSubjects").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -826,8 +553,7 @@
         });
 
       const providers = (document.getElementById("catProviders").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -856,8 +582,7 @@
         });
 
       const funders = (document.getElementById("catFunders").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -876,8 +601,7 @@
         });
 
       const policies = (document.getElementById("catPolicies").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -899,8 +623,7 @@
       });
 
       const distributions = (document.getElementById("catApis").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -914,8 +637,7 @@
         });
 
       const relatedRepos = (document.getElementById("catRelatedRepos").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .map(line => {
@@ -1009,8 +731,7 @@
       }
 
       (document.getElementById("catStandards").value || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(line => line.trim())
         .filter(Boolean)
         .forEach(line => {
@@ -1082,7 +803,9 @@
       };
 
       const formattedJson = JSON.stringify(jsonLd, null, 2);
-      document.getElementById("jsonLdOutput").value = formattedJson;
+      const snippet = formattedJson;
+
+      document.getElementById("jsonLdOutput").value = snippet;
 
       const existingTag = document.getElementById("dynamic-datacatalog-jsonld");
       if (existingTag) {
@@ -1101,6 +824,7 @@
       const feedback = document.getElementById("copyFeedback");
 
       if (!output) return;
+
       const text = output.value;
 
       if (navigator.clipboard && window.isSecureContext) {
@@ -1135,9 +859,7 @@
     }
 
     document.getElementById("editorForm").addEventListener("input", generateJsonLd);
-    window.addEventListener("DOMContentLoaded", () => {
-      fetchXmlFromSource();
-    });
-  </script>
+    window.addEventListener("DOMContentLoaded", parseXmlToForm);
+</script>
 </body>
 </html>
