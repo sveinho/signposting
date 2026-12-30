@@ -1,0 +1,299 @@
+{
+ "@context": [
+    "https://schema.org",
+    {
+      "dcat": "http://w3.org",
+      "dcterms": "http://purl.org",
+      "r3d": "http://re3data.org",
+      "dcat:landingPage": { "@type": "@id" },
+      "dcat:endpointURL": { "@type": "@id" },
+      "dcat:endpointDescription": { "@type": "@id" },
+      "dcat:servesDataset": { "@type": "@id" },
+      "dcat:themeTaxonomy": { "@type": "@id" },
+      "dcterms:conformsTo": { "@type": "@id" },
+      "dcterms:accessRights": { "@type": "@id" }
+    }
+  ],
+  "@graph": [
+    {
+      "@type": ["ResearchOrganization", "ArchiveOrganization"],
+      "@id": "https://example.no",
+      "name": "Example Research Institute",
+      "alternateName": ["ERI", "Eksempel Forskningsinstitutt"],
+      "legalName": "Example Research Institute",
+      "description": "National research institution and certified long-term digital data archive.",
+      "url": "https://example.no",
+      "foundingDate": "1968-01-01",
+      "identifier": [
+        { "@type": "PropertyValue", "propertyID": "ROR", "value": "https://ror.org" },
+        { "@type": "PropertyValue", "propertyID": "ISNI", "value": "0000 0001 2151 4045" },
+        { "@type": "PropertyValue", "propertyID": "Wikidata", "value": "Q1779928" },
+        { "@type": "PropertyValue", "propertyID": "Crossref Funder ID", "value": "10.13039/501100000000" },
+        { "@type": "PropertyValue", "propertyID": "NO-ORGNR", "value": "999999999" }
+      ],
+      "sameAs": [
+        "https://ror.org",
+        "https://isni.org",
+        "https://wikidata.org"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Forskningsveien 1",
+        "addressLocality": "Trondheim",
+        "postalCode": "7034",
+        "addressCountry": "NO"
+      },
+      "parentOrganization": {
+        "@type": "GovernmentOrganization",
+        "name": "Ministry of Education and Research",
+        "url": "https://regjeringen.no"
+      },
+      "subOrganization": {
+        "@type": "Organization",
+        "@id": "https://example.no",
+        "name": "Institutional Research Data & Archive Unit",
+        "url": "https://example.no"
+      },
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "Repository Certification",
+          "name": "CoreTrustSeal Certified Data Repository",
+          "url": "https://coretrustseal.org",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "CoreTrustSeal Standards and Certification Board"
+          }
+        }
+      ],
+      "dcterms:conformsTo": [
+        "https://coretrustseal.org"
+      ],
+      "publishingPrinciples": [
+        "https://example.no",
+        "https://example.no",
+        "https://example.no",
+        "https://example.no"
+      ],
+      "actionableFeedbackPolicy": "https://example.no",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "data curation and support",
+          "email": "data-support@example.no",
+          "url": "https://example.no"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "data protection officer",
+          "email": "dpo@example.no",
+          "url": "https://example.no"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://example.no",
+      "name": "Example Research Data Repository & Preservation Service",
+      "dcterms:title": "Example Research Data Repository & Preservation Service",
+      "serviceType": "Institutional Research Data Repository",
+      "dcterms:type": "institutional",
+      "description": "Curated dataset ingest, DOI minting, metadata validation, and long-term digital preservation.",
+      "url": "https://example.no",
+      "provider": { "@id": "https://example.no" },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Affiliated researchers and approved external collaborators"
+      },
+      "termsOfService": "https://example.no",
+      "r3d:dataUpload": "restricted",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "r3d:pidSystem",
+          "name": "Persistent Identifier System",
+          "value": "DOI"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "r3d:pidSystem",
+          "name": "Contributor Identifier System",
+          "value": "ORCID"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "r3d:versioning",
+          "name": "Dataset Versioning",
+          "value": "yes"
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "Dataset Deposit & Long-Term Preservation"
+      },
+      "hasOfferCatalog": { "@id": "https://dataverse.no" }
+    },
+    {
+      "@type": ["WebAPI", "Service"],
+      "additionalType": "http://w3.org",
+      "@id": "https://example.no",
+      "name": "Example Repository REST API",
+      "serviceType": "REST API",
+      "description": "JSON-LD and DataCite JSON metadata search, dataset retrieval, and file download API.",
+      "documentation": "https://example.no",
+      "dcat:endpointURL": "https://example.no",
+      "dcat:endpointDescription": "https://example.no",
+      "dcterms:conformsTo": [
+        "https://openapis.org",
+        "https://datacite.org",
+        "https://github.io"
+      ]  
+    },
+    {
+      "@type": ["WebAPI", "Service"],
+      "additionalType": "http://w3.org",
+      "@id": "https://example.no",
+      "name": "Example Repository OAI-PMH Harvesting Endpoint",
+      "serviceType": "OAI-PMH 2.0",
+      "description": "Open Archives Initiative Protocol for Metadata Harvesting supporting oai_datacite, dcat, and oai_dc.",
+      "documentation": "https://example.no",
+      "dcat:endpointURL": "https://example.no",
+      "dcat:endpointDescription": "https://example.no",
+      "dcterms:conformsTo": [
+        "http://openarchives.org",
+        "https://datacite.org"
+      ],
+      "provider": { "@id": "https://example.no" },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://example.no"
+    }
+     },
+    {
+      "@type": ["WebAPI", "Service"],
+      "additionalType": "http://w3.org",
+      "@id": "https://example.no",
+      "name": "Example Repository SPARQL Query Endpoint",
+      "serviceType": "SPARQL 1.1 Protocol",
+      "description": "RDF triple store query endpoint exposing DCAT-AP and Schema.org catalog graphs.",
+      "documentation": "https://example.no",
+      "dcat:endpointURL": "https://example.no",
+      "dcat:endpointDescription": "https://example.no",
+      "dcterms:conformsTo": [
+        "https://w3.org",
+        "https://github.io",
+        "https://norge.no"
+      ],
+     "provider": { "@id": "https://example.no" },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://example.no"
+      }
+    },
+    {
+      "@type": ["WebAPI", "Service"],
+      "additionalType": "http://w3.org",
+      "@id": "https://example.no",
+      "name": "Example Repository OGC WMS & WFS Geospatial Service",
+      "serviceType": "OGC WMS / WFS",
+      "description": "Open Geospatial Consortium Web Map Service and Web Feature Service for spatial research datasets.",
+      "documentation": "https://example.no",
+      "dcat:endpointURL": "https://example.no",
+      "dcat:endpointDescription": "https://example.no",
+      "dcterms:conformsTo": [
+        "http://opengis.net",
+        "http://opengis.net"
+      ],
+     "provider": { "@id": "example.no" },
+	 "availableChannel": {
+	 "@type": "ServiceChannel",
+	 "serviceUrl": "example.no"
+	}
+    },
+	{
+	 "@type": ["DataCatalog", "OfferCatalog", "ArchiveComponent"],
+	 "additionalType": "w3.org",
+	 "@id": "example.no",
+	 "name": "Example Institutional Research Data Catalog",
+	 "alternateName": "Eksempel Institusjonelt Forskningsdataarkiv",
+	 "dcterms:title": "Example Institutional Research Data Catalog",
+	 "description": "Searchable institutional catalog of open and controlled-access research datasets curated and preserved by Example Research Institute.",
+	 "dcterms:description": "Searchable institutional catalog of open and controlled-access research datasets curated and preserved by Example Research Institute.",
+	 "url": "httpsle.no",
+	 "mainEntityOfPage": "example.no",
+	 "dcat:landingPage": "example.no",
+	 "inLanguage": ["en", "no"],
+	 "identifier": [
+	{
+	 "@type": "PropertyValue",
+	 "propertyID": "re3data",
+	 "value": "doi.org"
+	},
+	{
+"@type": "PropertyValue",
+"propertyID": "FAIRsharing",
+"value": "fairsharing.org"
+}
+],
+"dcterms:conformsTo": [
+"datacite.org",
+"github.io",
+"norge.no"
+],
+"schemaVersion": [
+"DataCite Metadata Schema 4.5",
+"DCAT-AP 3.0.0",
+"DCAT-AP-NO"
+],
+"encodingFormat": [
+"application/vnd.datacite.datacite+xml",
+"application/vnd.datacite.datacite+json",
+"application/ld+json",
+"text/turtle"
+],
+"dcat:themeTaxonomy": "europa.eu",
+"category": [
+"europa.eu",
+"europa.eu"
+],
+"about": [
+"Environmental Sciences",
+"Marine and Polar Research",
+"Earth Observations"
+],
+"keywords": [
+"research data",
+"open science",
+"DataCite",
+"DCAT-AP",
+"long-term preservation"
+],
+"license": "creativecommons.org",
+"isAccessibleForFree": true,
+"conditionsOfAccess": "Catalog metadata is openly accessible under CC BY 4.0; individual datasets specify open, embargoed, or restricted access conditions.",
+"dcterms:accessRights": "europa.eu",
+"provider": { "@id": "example.no" },
+"publisher": { "@id": "example.no" },
+"hasPart": [
+{
+"@type": "DataCatalog",
+"name": "Marine & Coastal Observations Collection",
+"url": "example.no"
+},
+{
+"@type": "DataCatalog",
+"name": "Climate & Atmospheric Time-Series Collection",
+"url": "example.no"
+}
+],
+"potentialAction": {
+"@type": "SearchAction",
+"target": {
+"@type": "EntryPoint",
+"urlTemplate": "example.no{search_term_string}"
+},
+"query-input": "required name=search_term_string"
+}
+}
+]
+}
