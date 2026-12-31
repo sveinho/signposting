@@ -1,0 +1,274 @@
+{
+  "@context": [
+    "https://schema.org",
+    {
+      "ttram": "https://eden-fidelis.eu",
+      "madsaf": "https://ukdataservice.ac.uk"
+    }
+  ],
+  "@type": ["ArchiveOrganization", "DataCatalog"],
+  "@id": "https://example-repository.org",
+  "name": "Example Trustworthy Digital Repository",
+  "alternateName": "ETDR",
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "ROR",
+      "value": "https://ror.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "re3data",
+      "value": "r3d100000000"
+    }
+  ],
+  "url": "https://example-repository.org",
+  "description": "Mission statement and core disciplinary scope of the repository.",
+  "publishingPrinciples": "https://example-repository.org",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Repository Support & Inquiries",
+    "email": "support@example-repository.org",
+    "url": "https://example-repository.org"
+  },
+  "hasCredential": [
+    {
+      "@type": "Certification",
+      "name": "CoreTrustSeal",
+      "url": "https://example-repository.org",
+      "issuedBy": {
+        "@type": "Organization",
+        "name": "CoreTrustSeal Standards and Certification Board"
+      }
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "ttram:LoRCAP",
+      "name": "Levels of Retention, Curation and Preservation (LoRCAP)",
+      "value": "Bit-level preservation with active format migration for preferred formats; 10-year minimum retention guarantee.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "ttram:DepositorsUsersObjects",
+      "name": "Depositors, Users and Objects Scope",
+      "value": "Accepts tabular, textual, and geospatial research datasets from affiliated researchers; open public access with restricted access tiers.",
+      "url": "https://example-repository.org"
+    },
+
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:01-PreRepository",
+      "name": "Pre-repository: Conception, Creation and Collection",
+      "value": "Provides Data Management Plan (DMP) templates and pre-ingest metadata guidance.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:02-DepositAppraisal",
+      "name": "Deposit and Appraisal",
+      "value": "Automated virus/checksum checks and manual appraisal against collection criteria.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:03-CurationQualityCompliance",
+      "name": "Curation, Quality and Compliance",
+      "value": "Metadata enrichment, DDI/DataCite schema validation, and FAIRness assessment.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:04-DiscoveryIdentification",
+      "name": "Discovery and Identification",
+      "value": "Mints DOIs for all published datasets; harvests via OAI-PMH.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:05-Access",
+      "name": "Access",
+      "value": "Supports Open Access, Embargoed, and Restricted access workflows via federated SSO.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:06-Reuse",
+      "name": "Reuse",
+      "value": "Requires machine-readable CC licenses and provides standardized citation exports.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:07-Workflows",
+      "name": "Workflows",
+      "value": "Documented OAIS-compliant SIP-to-AIP-to-DIP ingest and dissemination pipelines.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:08-Preservation",
+      "name": "Preservation",
+      "value": "Maintains a preferred file format list and executes scheduled format normalization.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:09-ProvenanceAuthenticity",
+      "name": "Provenance and Authenticity",
+      "value": "Records PREMIS preservation events, fixity logs, and version histories.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:10-Support",
+      "name": "Support",
+      "value": "Dedicated helpdesk and curated documentation portal for depositors and end-users.",
+      "url": "https://example-repository.org"
+    },
+
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:11-Governance",
+      "name": "Governance",
+      "value": "Governed by a host institution steering committee and external scientific advisory board.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:12-PoliciesStandards",
+      "name": "Policies and Standards",
+      "value": "Publicly versioned policy suite aligned with OAIS, FAIR, and CoreTrustSeal.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:13-Rights",
+      "name": "Rights",
+      "value": "Deposit agreements clarify IP ownership, GDPR compliance, and repository preservation rights.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:14-Resources",
+      "name": "Resources",
+      "value": "Sustained by core institutional baseline funding with multi-year budget commitments.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:15-PeopleExpertise",
+      "name": "People and Expertise",
+      "value": "Staffed by certified data stewards, digital preservation specialists, and systems engineers.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:16-ThirdPartyDependencies",
+      "name": "Third-party Dependencies",
+      "value": "Uses DataCite for DOIs and national cloud infrastructure under formal SLAs.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:17-Continuity",
+      "name": "Continuity",
+      "value": "Succession plan ensures asset transfer to a designated partner repository if operations cease.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:18-Engagement",
+      "name": "Engagement",
+      "value": "Active participant in EOSC, RDA working groups, and domain user communities.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:19-Publishing",
+      "name": "Publishing",
+      "value": "Assigns persistent landing pages and metadata tombstones for withdrawn records.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:20-Interoperability",
+      "name": "Interoperability",
+      "value": "Exposes JSON-LD, DCAT-AP, and DataCite XML via REST API and OAI-PMH.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:21-LegalEthical",
+      "name": "Legal and Ethical",
+      "value": "Enforces GDPR data processing agreements, ethics review checks, and sensitive data screening.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:22-AssessmentImprovement",
+      "name": "Assessment and Improvement",
+      "value": "Undergoes triennial CoreTrustSeal certification and annual internal self-audits.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:23-AnalysisImpact",
+      "name": "Analysis and Impact",
+      "value": "Tracks COUNTER-compliant dataset views, downloads, and DataCite citation metrics.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:24-Training",
+      "name": "Training",
+      "value": "Hosts seasonal workshops and online modules on RDM, metadata, and FAIR principles.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:25-ResearchDevelopment",
+      "name": "Research and Development",
+      "value": "Contributes to open-source repository tooling and European R&D infrastructure projects.",
+      "url": "https://example-repository.org"
+    },
+
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:26-StorageIntegrity",
+      "name": "Storage and Integrity",
+      "value": "Geo-redundant storage across three sites with automated periodic SHA-256 fixity audits.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "madsaf:27-TechnicalInfrastructure",
+      "name": "Technical Infrastructure",
+      "value": "Containerized microservices architecture with automated backups and disaster recovery.",
+"url": "example-repository.org"
+},
+{
+"@type": "PropertyValue",
+"propertyID": "madsaf:28-Security",
+"name": "Security",
+"value": "ISO 27001 aligned ISMS, role-based access control, encryption in transit/at rest, and pen-testing.",
+"url": "example-repository.org"
+},
+{
+"@type": "PropertyValue",
+"propertyID": "madsaf:29-RiskManagement",
+"name": "Risk Management",
+"value": "Maintains an active operational, technical, and financial risk register reviewed biannually.",
+"url": "example-repository.org"
+},
+{
+"@type": "PropertyValue",
+"propertyID": "madsaf:30-BusinessContinuityDR",
+"name": "Business Continuity and Disaster Recovery",
+"value": "Annual disaster recovery drills with defined RTO/RPO targets.",
+"url": "example-repository.org"
+}
+]
+}
