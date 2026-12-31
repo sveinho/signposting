@@ -1,0 +1,185 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Odum Institute",
+  "@id": "https://www.re3data.org/repository/r3d100000001",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "re3data",
+    "value": "r3d100000001",
+    "url": "https://www.re3data.org/repository/r3d100000001",
+    "makesOffer": [
+    { "@type": "Offer", "itemOffered": 
+{ "@type": "DataCatalog", "url": "https://unc.edu" } }
+  ],
+  "name": "Odum Institute Archive Dataverse",
+  "url": "https://dataverse.unc.edu/dataverse/odum",
+  "description": "The Odum Institute Archive Dataverse contains social science data curated and archived by the Odum Institute Data Archive at the University of North Carolina at Chapel Hill. Some key collections include the primary holdings of the Louis Harris Data Center, the National Network of State Polls, and other Southern-focused public opinion data.\nPlease note that some datasets in this collection are restricted to University of North Carolina at Chapel Hill affiliates. Access to these datasets require UNC ONYEN institutional login to the Dataverse system.",
+  "datePublished": "2013-06-10",
+  "dateModified": "2026-01-14",
+  "inLanguage": "en",
+  "about": [
+    {
+      "@type": "DefinedTerm",
+      "name": "1 Humanities and Social Sciences",
+      "inDefinedTermSet": "DFG"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "111 Social Sciences",
+      "inDefinedTermSet": "DFG"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "11104 Political Science",
+      "inDefinedTermSet": "DFG"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "112 Economics",
+      "inDefinedTermSet": "DFG"
+    },
+    {
+      "@type": "DefinedTerm",
+      "name": "12 Social and Behavioural Sciences",
+      "inDefinedTermSet": "DFG"
+    }
+  ],
+  "keywords": [
+    "FAIR",
+    "Middle East",
+    "crime",
+    "demography",
+    "economy",
+    "education",
+    "election",
+    "environment",
+    "finance",
+    "health care",
+    "presidents United States",
+    "taxes"
+  ],
+  "encodingFormat": [
+    "Databases",
+    "Plain text",
+    "Scientific and statistical data formats",
+    "Standard office documents",
+    "other"
+  ],
+  "license": "https://creativecommons.org/share-your-work/public-domain/cc0",
+  "isAccessibleForFree": true,
+  "conditionsOfAccess": "database:open, data:embargoed, data:open, data:restricted",
+  "publishingPrinciples": [
+    {
+      "@type": "CreativeWork",
+      "name": "Mission Statement",
+      "url": "https://odum.unc.edu/archive/"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Collection Development Policy",
+      "url": "https://odum.unc.edu/wp-content/uploads/sites/1060/2020/01/Policy_CollectionDevelopment_20170501.pdf"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Metadata Guidelines",
+      "url": "https://odum.unc.edu/wp-content/uploads/sites/1060/2020/01/Guidelines_Metadata_20170501.pdf"
+    }
+  ],
+  "provider": [
+    {
+      "@type": "Organization",
+      "name": "Odum Institute for Research in Social Science",
+      "url": "https://odum.unc.edu/archive/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "USA"
+      },
+      "additionalType": "general"
+    },
+    {
+      "@type": "Organization",
+      "name": "University of North Carolina at Chapel Hill",
+      "url": "https://www.unc.edu",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "USA"
+      },
+      "identifier": "ROR:0130frc33",
+      "sameAs": "https://ror.org/0130frc33",
+      "additionalType": "general"
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "api",
+      "name": "Machine Interoperability (OAI-PMH)",
+      "value": "https://unc.edu"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "curation",
+      "name": "Levels of Curation",
+      "value": "Minimal, Routine, and Intensive curation; self-archiving available without curation"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "termsOfDeposit",
+      "name": "Terms of Deposit",
+      "value": "Restricted to institutional membership; requires adherence to UNC Dataverse Terms of Use"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "preservation",
+      "name": "Digital Preservation",
+      "value": "Format normalization to preferred formats (SPSS, R, Stata, Excel) and bit-level preservation"
+    },
+{
+      "@type": "PropertyValue",
+      "propertyID": "pidSystem",
+      "name": "Persistent Identifier System",
+      "value": "DOI"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "software",
+      "name": "Repository Software",
+      "value": "Dataverse"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "size",
+      "name": "Repository Size",
+      "value": "13 dataverses, 3.381 datasets, 25.713 files"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "repositoryType",
+      "name": "Repository & Provider Type",
+      "value": "disciplinary, dataProvider"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "metadataStandard",
+      "name": "DDI - Data Documentation Initiative",
+      "value": "http://www.dcc.ac.uk/resources/metadata-standards/ddi-data-documentation-initiative"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "metadataStandard",
+      "name": "DataCite Metadata Schema",
+      "value": "http://www.dcc.ac.uk/resources/metadata-standards/datacite-metadata-schema"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "metadataStandard",
+      "name": "Dublin Core",
+      "value": "http://www.dcc.ac.uk/resources/metadata-standards/dublin-core"
+    }
+  ],
+  "comment": "Odum Dataverse is covered by Thomson Reuters Data Citation Index.\nOdum Institute Archive Dataverse is part of UNC Dataverse\nOdum Institute Archive Dataverse was CTS certified until 2023-10-31."
+}
+}
+</script>
