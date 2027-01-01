@@ -1,0 +1,293 @@
+{
+  "@context": {
+    "r3d": "http://www.re3data.org/schema/4-0#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "repository": "r3d:repository",
+    "identifiers": "r3d:identifiers",
+    "re3data": "r3d:re3data",
+    "doi": {
+      "@id": "r3d:doi",
+      "@type": "@id"
+    },
+    "repositoryName": "r3d:repositoryName",
+    "repositoryUrl": {
+      "@id": "r3d:repositoryUrl",
+      "@type": "@id"
+    },
+    "description": "r3d:description",
+    "repositoryContact": "r3d:repositoryContact",
+    "repositoryContactInformation": "r3d:repositoryContactInformation",
+    "repositoryContactType": "r3d:repositoryContactType",
+    "repositoryType": "r3d:type",
+    "size": "r3d:size",
+    "repositoryLanguage": "r3d:repositoryLanguage",
+    "subject": "r3d:subject",
+    "subjectScheme": "@type",
+    "subjectId": "r3d:subjectId",
+    "subjectName": "r3d:subjectName",
+    "missionStatementUrl": {
+      "@id": "r3d:missionStatementUrl",
+      "@type": "@id"
+    },
+    "contentType": "r3d:contentType",
+    "contentTypeScheme": "@type",
+    "contentTypeId": {
+      "@id": "r3d:contentTypeId",
+      "@type": "@id"
+    },
+    "contentTypeName": "r3d:contentTypeName",
+    "providerType": "r3d:providerType",
+    "keyword": "r3d:keyword",
+    "institution": "r3d:institution",
+    "institutionName": "r3d:institutionName",
+    "institutionAdditionalName": "r3d:institutionAdditionalName",
+    "institutionCountry": "r3d:institutionCountry",
+    "responsibilityType": "r3d:responsibilityType",
+    "institutionType": "r3d:institutionType",
+    "institutionUrl": {
+      "@id": "r3d:institutionUrl",
+      "@type": "@id"
+    },
+    "institutionIdentifier": "r3d:institutionIdentifier",
+    "institutionIdentifierType": "r3d:institutionIdentifierType",
+    "institutionIdentifierUrl": {
+      "@id": "r3d:institutionIdentifierUrl",
+      "@type": "@id"
+    },
+    "policy": "r3d:policy",
+    "policyName": "r3d:policyName",
+    "policyUrl": {
+      "@id": "r3d:policyUrl",
+      "@type": "@id"
+    },
+    "databaseAccess": "r3d:databaseAccess",
+    "databaseAccessType": "r3d:databaseAccessType",
+    "databaseLicense": "r3d:databaseLicense",
+    "databaseLicenseName": "r3d:databaseLicenseName",
+    "databaseLicenseUrl": {
+      "@id": "r3d:databaseLicenseUrl",
+      "@type": "@id"
+    },
+    "dataAccess": "r3d:dataAccess",
+    "dataAccessType": "r3d:dataAccessType",
+    "dataAccessRestriction": "r3d:dataAccessRestriction",
+    "dataLicense": "r3d:dataLicense",
+    "dataLicenseName": "r3d:dataLicenseName",
+    "dataLicenseUrl": {
+      "@id": "r3d:dataLicenseUrl",
+      "@type": "@id"
+    },
+    "dataUpload": "r3d:dataUpload",
+    "dataUploadType": "r3d:dataUploadType",
+    "dataUploadRestriction": "r3d:dataUploadRestriction",
+    "software": "r3d:software",
+    "api": "r3d:api",
+    "apiType": "r3d:apiType",
+    "apiUrl": {
+      "@id": "r3d:apiUrl",
+      "@type": "@id"
+    },
+    "apiDocumentation": {
+      "@id": "r3d:apiDocumentation",
+      "@type": "@id"
+    },
+    "pidSystem": "r3d:pidSystem",
+    "metadataStandard": "r3d:metadataStandard",
+    "metadataStandardName": "r3d:metadataStandardName",
+    "metadataStandardUrl": {
+      "@id": "r3d:metadataStandardUrl",
+      "@type": "@id"
+    },
+    "remarks": "r3d:remarks",
+    "entryDate": {
+      "@id": "r3d:entryDate",
+      "@type": "xsd:date"
+    },
+    "lastUpdate": {
+      "@id": "r3d:lastUpdate",
+      "@type": "xsd:date"
+    }
+  },
+  "@id": "https://doi.org/10.17616/R31NJCHT",
+  "@type": "r3d:Repository",
+  "identifiers": {
+    "re3data": "r3d100000001",
+    "doi": "https://doi.org/10.17616/R31NJCHT"
+  },
+  "repositoryName": {
+    "@value": "Odum Institute Archive Dataverse",
+    "@language": "en"
+  },
+  "repositoryUrl": "https://dataverse.unc.edu/dataverse/odum",
+  "description": {
+    "@value": "The Odum Institute Archive Dataverse contains social science data curated and archived by the Odum Institute Data Archive at the University of North Carolina at Chapel Hill. Some key collections include the primary holdings of the Louis Harris Data Center, the National Network of State Polls, and other Southern-focused public opinion data. Please note that some datasets in this collection are restricted to University of North Carolina at Chapel Hill affiliates. Access to these datasets require UNC ONYEN institutional login to the Dataverse system.",
+    "@language": "en"
+  },
+  "repositoryContact": [
+    {
+      "repositoryContactInformation": "https://uncch-rdmc.atlassian.net/servicedesk/customer/portal/4",
+      "repositoryContactType": "administrative"
+    },
+    {
+      "repositoryContactInformation": "odumarchive@unc.edu",
+      "repositoryContactType": "administrative"
+    }
+  ],
+  "repositoryType": "disciplinary",
+  "size": "13 dataverses, 3.381 datasets, 25.713 files",
+  "repositoryLanguage": "eng",
+  "subject": [
+    {
+      "subjectScheme": "DFG",
+      "subjectId": "124",
+      "subjectName": "Economics"
+    },
+    {
+      "subjectScheme": "DFG",
+      "subjectId": "1",
+      "subjectName": "Humanities and Social Sciences"
+    },
+    {
+      "subjectScheme": "DFG",
+      "subjectId": "12304",
+      "subjectName": "Political Science"
+    },
+    {
+      "subjectScheme": "DFG",
+      "subjectId": "123",
+      "subjectName": "Social Sciences"
+    },
+    {
+      "subjectScheme": "DFG",
+      "subjectId": "12",
+      "subjectName": "Social and Behavioural Sciences"
+    }
+  ],
+  "missionStatementUrl": "https://odum.unc.edu/archive/",
+  "contentType": [
+    {
+      "contentTypeScheme": "COAR",
+      "contentTypeId": "http://purl.org/coar/resource_type/c_ddb1",
+      "contentTypeName": "dataset"
+    },
+    {
+      "contentTypeScheme": "COAR",
+      "contentTypeId": "http://purl.org/coar/resource_type/c_18cf",
+      "contentTypeName": "text"
+    }
+  ],
+  "providerType": "dataProvider",
+  "keyword": [
+    "FAIR",
+    "Middle East",
+    "crime",
+    "demography",
+    "economy",
+    "education",
+    "election",
+    "environment",
+    "finance",
+    "health care",
+    "presidents United States",
+    "taxes"
+  ],
+  "institution": [
+    {
+      "institutionName": {
+        "@value": "Odum Institute for Research in Social Science",
+        "@language": "en"
+      },
+      "institutionCountry": "USA",
+      "responsibilityType": "general",
+      "institutionType": "non-profit",
+      "institutionUrl": "https://odum.unc.edu/archive/"
+    },
+    {
+      "institutionName": {
+        "@value": "University of North Carolina at Chapel Hill",
+        "@language": "en"
+      },
+      "institutionAdditionalName": {
+        "@value": "UNC",
+        "@language": "en"
+      },
+      "institutionCountry": "USA",
+      "responsibilityType": "general",
+      "institutionType": "non-profit",
+      "institutionUrl": "https://www.unc.edu",
+      "institutionIdentifier": {
+        "institutionIdentifierType": "ROR",
+        "institutionIdentifierUrl": "https://ror.org/0130frc33"
+      }
+    }
+  ],
+  "policy": [
+    {
+      "policyName": "Collection Development Policy",
+      "policyUrl": "https://odum.unc.edu/wp-content/uploads/sites/1060/2020/01/Policy_CollectionDevelopment_20170501.pdf"
+    },
+    {
+      "policyName": "Metadata Guidelines",
+      "policyUrl": "https://odum.unc.edu/wp-content/uploads/sites/1060/2020/01/Guidelines_Metadata_20170501.pdf"
+    }
+  ],
+  "databaseAccess": {
+    "databaseAccessType": "open"
+  },
+  "databaseLicense": {
+    "databaseLicenseName": "CC0",
+    "databaseLicenseUrl": "https://creativecommons.org/share-your-work/public-domain/cc0"
+  },
+  "dataAccess": [
+    {
+      "dataAccessType": "embargoed"
+    },
+    {
+      "dataAccessType": "open"
+    },
+    {
+      "dataAccessType": "restricted",
+      "dataAccessRestriction": "institutional membership"
+    }
+  ],
+  "dataLicense": [
+    {
+      "dataLicenseName": "CC",
+      "dataLicenseUrl": "https://creativecommons.org/share-your-work/public-domain/cc0"
+    },
+    {
+      "dataLicenseName": "CC0",
+      "dataLicenseUrl": "https://creativecommons.org/share-your-work/public-domain/cc0"
+    }
+  ],
+  "dataUpload": {
+    "dataUploadType": "restricted",
+    "dataUploadRestriction": "institutional membership"
+  },
+  "software": "Dataverse",
+  "api": {
+    "apiType": "OAI-PMH",
+    "apiUrl": "https://dataverse.unc.edu/oai?verb=Identify",
+    "apiDocumentation": "https://guides.dataverse.org/en/latest/admin/discoverability.html"
+  },
+  "pidSystem": "DOI",
+  "metadataStandard": [
+    {
+      "metadataStandardName": "DDI (Data Documentation Initiative)",
+      "metadataStandardUrl": "https://rdamsc.bath.ac.uk/msc/m13"
+    },
+    {
+      "metadataStandardName": "DataCite Metadata Schema",
+      "metadataStandardUrl": "https://rdamsc.bath.ac.uk/msc/m11"
+    },
+    {
+      "metadataStandardName": "Dublin Core",
+      "metadataStandardUrl": "https://rdamsc.bath.ac.uk/msc/m15"
+    }
+  ],
+  "remarks": "Odum Dataverse is covered by Thomson Reuters Data Citation Index. Odum Institute Archive Dataverse is part of UNC Dataverse Odum Institute Archive Dataverse was CTS certified until 2023-10-31.",
+  "entryDate": "2013-06-10",
+  "lastUpdate": "2026-01-14"
+}
