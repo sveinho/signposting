@@ -1,0 +1,41 @@
+"publishingPrinciples": [
+    {
+      "@type": "DigitalDocument",
+      "name": "Preservation, Retention & Storage Integrity Policy (LoRCAP)",
+      "abstract": "Bit-level preservation with active format migration for preferred formats; 10-year minimum retention guarantee; geo-redundant storage across three sites with periodic SHA-256 fixity audits.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Collection, Deposit & Appraisal Policy",
+      "abstract": "Accepts tabular, textual, and geospatial datasets; enforces automated virus/checksum checks, manual appraisal, and persistent metadata tombstones for withdrawn records.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Governance, Risk & Business Continuity Plan",
+      "abstract": "Governed by host institution steering committee and external scientific advisory board; biannual risk register review, annual DR drills, and designated partner succession plan.",
+      "url": "https://example-repository.org"
+    },
+    {
+      "@type": "DigitalDocument",
+      "name": "Legal, Ethical & Rights Management Policy",
+      "abstract": "Enforces GDPR data processing agreements, ethics review checks, sensitive data screening, and deposit agreements clarifying IP and preservation rights.",
+      "url": "https://example-repository.org"
+    }
+  ],
+
+  "dcat:service": [
+    {
+      "@type": "dcat:DataService",
+      "dct:title": "OAI-PMH Harvesting Endpoint",
+      "dcat:endpointURL": "https://example-repository.org",
+      "dct:conformsTo": "http://openarchives.org"
+    },
+    {
+      "@type": "dcat:DataService",
+      "dct:title": "Repository REST API",
+      "dcat:endpointURL": "https://example-repository.org",
+      "dct:description": "Exposes JSON-LD, DCAT-AP, and DataCite XML metadata."
+    }
+  ],
