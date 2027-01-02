@@ -4,8 +4,7 @@
     {
       "dcat": "http://w3.org",
       "dct": "http://purl.org",
-      "odrl": "http://w3.org",
-      "re3data": "http://re3data.org"
+      "odrl": "http://w3.org"
     }
   ],
   "@type": ["ArchiveOrganization", "DataCatalog", "dcat:Catalog"],
