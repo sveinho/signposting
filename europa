@@ -13,7 +13,6 @@
   "name": "Example Trustworthy Digital Repository",
   "alternateName": "ETDR",
   "url": "https://example-repository.org",
-  "description": "Mission statement and core disciplinary scope of the repository.",
   
   "endpoint_url": [
           "https://datahub.bordeaux-metropole.fr/api/explore/v2.1/"
