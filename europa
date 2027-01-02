@@ -1,12 +1,27 @@
 {
-  "@context": [
-    "https://schema.org",
+  "@context": {
+    "dcat": "http://w3.org",
+    "dct": "http://purl.org",
+    "foaf": "http://xmlns.com",
+    "vcard": "http://w3.org",
+    "schema": "https://schema.org",
+    "xsd": "http://w3.org",
+    "custom": "https://example.org",
+
+    "id": "@id",
+    "type": "@type",
+    "dct:publisher": { "@type": "@id" },
+    "dct:license": { "@type": "@id" },
+    "dcat:dataset": { "@type": "@id" },
+    "dcat:distribution": { "@type": "@id" },
+    "dcat:contactPoint": { "@type": "@id" },
+    "dcat:accessURL": { "@type": "@id" },
+    "schema:distribution": { "@type": "@id" },
+    "schema:creator": { "@type": "@id" },
+    "vcard:hasEmail": { "@type": "@id" }
+  },
+  "@graph": [
     {
-      "dcat": "http://w3.org",
-      "dct": "http://purl.org",
-      "odrl": "http://w3.org"
-    }
-  ],
   "@type": ["ArchiveOrganization", "DataCatalog", "dcat:Catalog"],
   "@id": "https://example-repository.org",
   "name": "Example Trustworthy Digital Repository",
